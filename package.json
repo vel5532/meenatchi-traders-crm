@@ -1,0 +1,13 @@
+{
+  "name": "meenatchi-crm",
+  "version": "1.0.0",
+  "description": "Meenatchi Traders Customer CRM",
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "dev": "cd backend && npm run dev",
+    "install-all": "cd backend && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

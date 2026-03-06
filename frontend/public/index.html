@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meenatchi Traders — Customer CRM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ====================================================
+       DESIGN SYSTEM — Warm Tamil business aesthetic
+    ==================================================== */
+    :root {
+      --saffron:     #FF6B00;
+      --saffron-lt:  #FF8C38;
+      --saffron-dk:  #CC5200;
+      --gold:        #F5A623;
+      --cream:       #FFF8F0;
+      --warm-white:  #FFFBF7;
+      --ink:         #1A0F00;
+      --ink-soft:    #5C3D1E;
+      --ink-muted:   #9C7A58;
+      --leaf:        #2E7D32;
+      --leaf-lt:     #4CAF50;
+      --ruby:        #C62828;
+      --ruby-lt:     #EF5350;
+      --sky:         #0277BD;
+      --sky-lt:      #29B6F6;
+      --surface:     #FFF3E0;
+      --border:      #FDDDB0;
+      --shadow:      rgba(255,107,0,0.12);
+      --radius-sm:   8px;
+      --radius-md:   14px;
+      --radius-lg:   22px;
+      --radius-xl:   32px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ====================================================  TOPBAR */
+    .topbar {
+      background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dk) 100%);
+      color: #fff;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px var(--shadow);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .topbar-brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .topbar-logo {
+      width: 40px; height: 40px; background: rgba(255,255,255,0.25);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-family: 'Baloo Thambi 2', cursive;
+      font-weight: 800; letter-spacing: -1px;
+    }
+    .topbar-name {
+      font-family: 'Baloo Thambi 2', cursive;
+      font-size: 20px; font-weight: 700; letter-spacing: 0.3px;
+    }
+    .topbar-sub { font-size: 11px; opacity: 0.85; margin-top: -2px; }
+    .topbar-actions { display: flex; gap: 8px; }
+
+    /* ==================================================== NAV */
+    .nav {
+      background: var(--warm-white);
+      border-bottom: 2px solid var(--border);
+      display: flex; overflow-x: auto; gap: 4px; padding: 0 20px;
+    }
+    .nav-tab {
+      display: flex; align-items: center; gap: 8px;
+      padding: 14px 20px; font-size: 14px; font-weight: 600;
+      color: var(--ink-muted); cursor: pointer; white-space: nowrap;
+      border-bottom: 3px solid transparent; transition: all 0.2s;
+      background: none; border-left: none; border-right: none; border-top: none;
+      font-family: 'Nunito', sans-serif;
+    }
+    .nav-tab:hover { color: var(--saffron); }
+    .nav-tab.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+    .nav-tab .badge {
+      background: var(--saffron); color: #fff; font-size: 10px;
+      padding: 2px 7px; border-radius: 20px; font-weight: 700;
+    }
+
+    /* ==================================================== PAGES */
+    .page { display: none; padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+    .page.active { display: block; }
+    @media (max-width: 600px) { .page { padding: 16px 12px; } }
+
+    /* ==================================================== STATS CARDS */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--warm-white); border-radius: var(--radius-md);
+      padding: 20px; border: 1.5px solid var(--border);
+      box-shadow: 0 2px 12px var(--shadow); transition: transform 0.15s;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+    .stat-value { font-family: 'Baloo Thambi 2', cursive; font-size: 36px; font-weight: 800; line-height: 1.1; margin-top: 4px; }
+    .stat-card.orange .stat-value { color: var(--saffron); }
+    .stat-card.green  .stat-value { color: var(--leaf); }
+    .stat-card.red    .stat-value { color: var(--ruby); }
+    .stat-card.blue   .stat-value { color: var(--sky); }
+    .stat-meta { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* ==================================================== SECTION HEADER */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+    }
+    .section-title {
+      font-family: 'Baloo Thambi 2', cursive;
+      font-size: 22px; font-weight: 700; color: var(--ink);
+    }
+    .section-title span { color: var(--saffron); }
+
+    /* ==================================================== BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 20px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.18s;
+      font-family: 'Nunito', sans-serif; white-space: nowrap;
+    }
+    .btn-primary   { background: var(--saffron); color: #fff; }
+    .btn-primary:hover { background: var(--saffron-dk); }
+    .btn-outline   { background: transparent; border-color: var(--saffron); color: var(--saffron); }
+    .btn-outline:hover { background: var(--saffron); color: #fff; }
+    .btn-green     { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+    .btn-green:hover { background: #1B5E20; }
+    .btn-red       { background: var(--ruby); color: #fff; border-color: var(--ruby); }
+    .btn-red:hover { background: #7f0000; }
+    .btn-ghost     { background: transparent; color: var(--ink-muted); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--saffron); color: var(--saffron); }
+    .btn-sm        { padding: 6px 14px; font-size: 12px; }
+    .btn-icon      { padding: 8px; border-radius: var(--radius-sm); width: 36px; height: 36px; justify-content: center; }
+
+    /* ==================================================== CARD */
+    .card {
+      background: var(--warm-white); border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border); box-shadow: 0 4px 20px var(--shadow);
+      padding: 28px; margin-bottom: 24px;
+    }
+    .card-title {
+      font-family: 'Baloo Thambi 2', cursive;
+      font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--ink);
+    }
+    .card-title .icon { color: var(--saffron); margin-right: 6px; }
+
+    /* ==================================================== FORM */
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 12px; font-weight: 700; color: var(--ink-soft);
+      text-transform: uppercase; letter-spacing: 0.7px;
+    }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px;
+      border: 2px solid var(--border); border-radius: var(--radius-sm);
+      font-size: 14px; font-family: 'Nunito', sans-serif;
+      background: var(--cream); color: var(--ink);
+      transition: border-color 0.18s, box-shadow 0.18s; outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(255,107,0,0.12);
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    .form-actions { margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end; }
+
+    /* ==================================================== SEARCH BAR */
+    .search-bar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .search-input-wrap { position: relative; flex: 1; min-width: 200px; }
+    .search-input-wrap input { padding-left: 40px; }
+    .search-input-wrap::before {
+      content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 15px; pointer-events: none;
+    }
+    .filter-date { max-width: 180px; }
+
+    /* ==================================================== TABLE */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1.5px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: linear-gradient(135deg, #FFF0E0 0%, #FFE0C0 100%); }
+    th {
+      padding: 12px 16px; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.8px; color: var(--saffron-dk);
+      text-align: left; white-space: nowrap;
+    }
+    td { padding: 13px 16px; font-size: 13.5px; border-top: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #FFF8F0; }
+    .td-name { font-weight: 700; color: var(--ink); }
+    .td-phone { font-family: monospace; font-size: 13px; color: var(--sky); }
+    .td-product { color: var(--saffron-dk); font-weight: 600; }
+    .td-actions { display: flex; gap: 6px; }
+    .empty-table {
+      text-align: center; padding: 60px 20px; color: var(--ink-muted);
+      font-size: 15px;
+    }
+    .empty-table .emoji { font-size: 48px; display: block; margin-bottom: 12px; }
+
+    /* ==================================================== BADGES */
+    .badge-status {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .badge-today   { background: #FFF3E0; color: var(--saffron); border: 1px solid var(--gold); }
+    .badge-upcoming{ background: #E8F5E9; color: var(--leaf); border: 1px solid var(--leaf-lt); }
+    .badge-overdue { background: #FFEBEE; color: var(--ruby); border: 1px solid var(--ruby-lt); }
+    .badge-none    { background: #F5F5F5; color: #999; border: 1px solid #DDD; }
+
+    /* ==================================================== MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45); z-index: 1000;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--warm-white); border-radius: var(--radius-xl);
+      padding: 32px; width: 100%; max-width: 580px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+      animation: modalIn 0.22s ease;
+    }
+    @keyframes modalIn { from { opacity:0; transform:scale(0.92) translateY(20px); } to { opacity:1; transform:none; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .modal-title { font-family: 'Baloo Thambi 2', cursive; font-size: 20px; font-weight: 700; }
+    .modal-close { cursor: pointer; font-size: 22px; color: var(--ink-muted); background: none; border: none; padding: 4px; }
+    .modal-close:hover { color: var(--ruby); }
+
+    /* ==================================================== TOAST */
+    #toast-container {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      padding: 14px 20px; border-radius: var(--radius-md);
+      font-size: 14px; font-weight: 600; color: #fff;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2); min-width: 260px;
+      animation: toastIn 0.25s ease; display: flex; align-items: center; gap: 8px;
+    }
+    @keyframes toastIn { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:none; } }
+    .toast.success { background: var(--leaf); }
+    .toast.error   { background: var(--ruby); }
+    .toast.info    { background: var(--sky); }
+    .toast.warning { background: var(--gold); color: var(--ink); }
+
+    /* ==================================================== IMPORT */
+    .drop-zone {
+      border: 3px dashed var(--border); border-radius: var(--radius-md);
+      padding: 48px 24px; text-align: center; cursor: pointer;
+      transition: all 0.2s; background: var(--cream);
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--saffron); background: #FFF3E0;
+    }
+    .drop-zone .icon { font-size: 48px; margin-bottom: 12px; }
+    .drop-zone .title { font-family: 'Baloo Thambi 2', cursive; font-size: 20px; font-weight: 700; color: var(--ink-soft); }
+    .drop-zone .sub { font-size: 13px; color: var(--ink-muted); margin-top: 6px; }
+
+    /* ==================================================== REMINDER LOG */
+    .log-item {
+      display: flex; gap: 14px; padding: 14px 0;
+      border-bottom: 1px solid var(--border); align-items: flex-start;
+    }
+    .log-avatar {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--surface); display: flex; align-items: center;
+      justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    .log-content { flex: 1; }
+    .log-name { font-weight: 700; font-size: 14px; }
+    .log-msg { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
+    .log-meta { font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* ==================================================== WHATSAPP GUIDE */
+    .step-list { counter-reset: step; list-style: none; }
+    .step-list li {
+      counter-increment: step; position: relative;
+      padding: 18px 18px 18px 58px; margin-bottom: 12px;
+      background: var(--surface); border-radius: var(--radius-md);
+      border-left: 4px solid var(--saffron); font-size: 14px; line-height: 1.6;
+    }
+    .step-list li::before {
+      content: counter(step); position: absolute; left: 16px; top: 16px;
+      background: var(--saffron); color: #fff; width: 28px; height: 28px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px;
+    }
+    .step-list li strong { display: block; font-size: 15px; margin-bottom: 4px; color: var(--ink); }
+    .code-block {
+      background: var(--ink); color: #FFD54F; padding: 14px 18px;
+      border-radius: var(--radius-sm); font-family: monospace; font-size: 12.5px;
+      overflow-x: auto; margin-top: 8px; line-height: 1.7;
+    }
+
+    /* ==================================================== MOBILE */
+    @media (max-width: 640px) {
+      .topbar-sub { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .nav-tab { padding: 12px 14px; font-size: 13px; }
+      th, td { padding: 10px 12px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==================================================== LOADER */
+    .spinner {
+      display: inline-block; width: 18px; height: 18px;
+      border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .page-loader {
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px; color: var(--ink-muted); font-size: 15px; gap: 12px;
+    }
+    .page-loader .spinner { border-top-color: var(--saffron); border-color: var(--border); }
+
+    /* ==================================================== PAGINATION */
+    .pagination { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+    .page-btn {
+      padding: 6px 12px; border-radius: var(--radius-sm); border: 2px solid var(--border);
+      font-size: 13px; font-weight: 600; cursor: pointer; background: var(--warm-white);
+      color: var(--ink-soft); transition: all 0.15s; font-family: 'Nunito', sans-serif;
+    }
+    .page-btn.active { background: var(--saffron); color: #fff; border-color: var(--saffron); }
+    .page-btn:hover:not(.active) { border-color: var(--saffron); color: var(--saffron); }
+    .page-info { font-size: 12px; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">MT</div>
+    <div>
+      <div class="topbar-name">Meenatchi Traders</div>
+      <div class="topbar-sub">Customer Management System</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-outline btn-sm" style="border-color:rgba(255,255,255,0.4);color:#fff;" onclick="openModal('add-modal')">+ Add Customer</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-tab active" data-page="dashboard">📊 Dashboard</button>
+  <button class="nav-tab" data-page="customers">👥 Customers</button>
+  <button class="nav-tab" data-page="reminders">🔔 Reminders <span class="badge" id="reminder-badge">0</span></button>
+  <button class="nav-tab" data-page="import">📥 Import Excel</button>
+  <button class="nav-tab" data-page="whatsapp">📱 WhatsApp Setup</button>
+</div>
+
+<!-- ====================== DASHBOARD PAGE ====================== -->
+<div class="page active" id="page-dashboard">
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-card orange">
+      <div class="stat-label">Total Customers</div>
+      <div class="stat-value" id="stat-total">—</div>
+      <div class="stat-meta">registered in system</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Reminders Today</div>
+      <div class="stat-value" id="stat-today">—</div>
+      <div class="stat-meta">follow up needed</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">This Week</div>
+      <div class="stat-value" id="stat-week">—</div>
+      <div class="stat-meta">upcoming reminders</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">Overdue</div>
+      <div class="stat-value" id="stat-overdue">—</div>
+      <div class="stat-meta">past reminder date</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔔</span>Today's Reminders</div>
+    <div id="today-list"><div class="page-loader"><div class="spinner"></div> Loading...</div></div>
+  </div>
+</div>
+
+<!-- ====================== CUSTOMERS PAGE ====================== -->
+<div class="page" id="page-customers">
+  <div class="section-header">
+    <div class="section-title">All <span>Customers</span></div>
+    <button class="btn btn-primary" onclick="openModal('add-modal')">+ Add Customer</button>
+  </div>
+
+  <div class="search-bar">
+    <div class="search-input-wrap">
+      <input type="text" id="search-input" placeholder="Search by name, phone, product..." oninput="debounceSearch()" />
+    </div>
+    <input type="date" id="filter-date" class="filter-date" onchange="loadCustomers()" title="Filter by reminder date" />
+    <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Clear</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Customer Name</th>
+          <th>Phone</th>
+          <th>Product</th>
+          <th>Purchase Date</th>
+          <th>Reminder Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="customer-tbody">
+        <tr><td colspan="8"><div class="page-loader"><div class="spinner"></div> Loading...</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- ====================== REMINDERS PAGE ====================== -->
+<div class="page" id="page-reminders">
+  <div class="section-header">
+    <div class="section-title">🔔 Reminder <span>Centre</span></div>
+    <button class="btn btn-green" id="run-reminders-btn" onclick="runAllReminders()">▶ Send Today's Reminders</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span>Customers Due Today</div>
+    <div id="due-today-list"><div class="page-loader"><div class="spinner"></div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📜</span>Recent Reminder Logs</div>
+    <div id="reminder-logs"><div class="page-loader"><div class="spinner"></div></div></div>
+  </div>
+</div>
+
+<!-- ====================== IMPORT PAGE ====================== -->
+<div class="page" id="page-import">
+  <div class="section-title" style="margin-bottom:24px">📥 Import <span style="color:var(--saffron)">Excel Data</span></div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📄</span>Upload Excel File</div>
+
+    <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+      <div class="icon">📊</div>
+      <div class="title">Drop your Excel file here</div>
+      <div class="sub">or click to browse · Supports .xlsx, .xls, .csv</div>
+    </div>
+    <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFileSelect(this)" />
+
+    <div id="import-sheet-selector" style="display:none; margin-top:18px;">
+      <div class="form-group">
+        <label>Select Sheet to Import</label>
+        <select id="sheet-select"></select>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" onclick="doImport()" id="import-btn">📥 Import Customers</button>
+      </div>
+    </div>
+
+    <div id="import-result" style="margin-top:18px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span>Required Column Names</div>
+    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:16px">Your Excel file must have these columns (names are flexible):</p>
+    <table style="width:100%;font-size:13.5px;">
+      <thead><tr><th>Required Column</th><th>Accepted Names</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Customer Name</strong> ✅</td><td>Customer Name, Name, Customer</td></tr>
+        <tr><td><strong>Phone Number</strong> ✅</td><td>Phone Number, Phone, Mobile, Contact</td></tr>
+        <tr><td><strong>Product Purchased</strong> ✅</td><td>Product Purchased, Product, Item</td></tr>
+        <tr><td>Purchase Date</td><td>Purchase Date, Date of Purchase, Bought Date</td></tr>
+        <tr><td>Next Reminder Date</td><td>Next Reminder Date, Reminder Date, Follow Up Date</td></tr>
+        <tr><td>Notes</td><td>Notes, Note, Remarks, Comments</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ====================== WHATSAPP GUIDE PAGE ====================== -->
+<div class="page" id="page-whatsapp">
+  <div class="section-title" style="margin-bottom:24px">📱 WhatsApp <span style="color:var(--saffron)">Setup Guide</span></div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔧</span>How to Connect WhatsApp Cloud API (Free)</div>
+    <p style="font-size:14px;color:var(--ink-soft);margin-bottom:20px">
+      Meta (Facebook) provides a free WhatsApp Business Cloud API. Follow these steps to connect it to your CRM:
+    </p>
+
+    <ol class="step-list">
+      <li>
+        <strong>Create a Meta Developer Account</strong>
+        Go to <a href="https://developers.facebook.com" target="_blank" style="color:var(--sky)">developers.facebook.com</a> and sign in with your Facebook account. Click "Get Started" and verify your account.
+      </li>
+      <li>
+        <strong>Create a New App</strong>
+        Click "Create App" → Select "Business" type → Enter app name (e.g., "Meenatchi CRM") → Click "Create App".
+      </li>
+      <li>
+        <strong>Add WhatsApp Product</strong>
+        In your app dashboard, scroll down to find "WhatsApp" and click "Set Up". This adds the WhatsApp Business API to your app.
+      </li>
+      <li>
+        <strong>Get Your Phone Number ID & Token</strong>
+        Go to WhatsApp → Getting Started in left menu. You'll see a test phone number. Copy:
+        <ul style="margin-top:8px;list-style:disc;padding-left:20px;color:var(--ink-soft)">
+          <li><strong>Phone Number ID</strong> — shown on the page</li>
+          <li><strong>Temporary Access Token</strong> — click "Generate Token" for permanent one</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Add a Test Recipient Phone Number</strong>
+        In the free tier, you must add recipient numbers manually. Go to "To" field in Getting Started and add your customers' numbers.
+      </li>
+      <li>
+        <strong>Update Your .env File</strong>
+        Open <code>backend/.env</code> and fill in:
+        <div class="code-block">
+WHATSAPP_TOKEN=EAAxxxxxxxxxxxxxxxxxx<br>
+WHATSAPP_PHONE_NUMBER_ID=1234567890<br>
+WHATSAPP_VERIFY_TOKEN=meenatchi_verify_token_123<br>
+BUSINESS_NAME=Meenatchi Traders
+        </div>
+      </li>
+      <li>
+        <strong>Test a Message</strong>
+        In your CRM, go to a customer → click the 📱 button to send a test WhatsApp reminder. Check the logs in the Reminders tab.
+      </li>
+      <li>
+        <strong>Go Live (For All Numbers)</strong>
+        To send to any number without adding them manually, you need to submit your app for Meta Business Verification. This takes 1-2 days and is free.
+      </li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🚀</span>Free Deployment Guide</div>
+    <p style="font-size:14px;color:var(--ink-soft);margin-bottom:20px">Deploy your CRM for free using Railway (easiest option):</p>
+    <ol class="step-list">
+      <li>
+        <strong>Push your code to GitHub</strong>
+        Create a free GitHub account, create a repository, and push all your project files.
+        <div class="code-block">
+git init<br>
+git add .<br>
+git commit -m "Meenatchi Traders CRM"<br>
+git remote add origin https://github.com/yourusername/meenatchi-crm.git<br>
+git push -u origin main
+        </div>
+      </li>
+      <li>
+        <strong>Deploy on Railway</strong>
+        Go to <a href="https://railway.app" target="_blank" style="color:var(--sky)">railway.app</a> → Sign up with GitHub → Click "New Project" → "Deploy from GitHub" → Select your repo.
+      </li>
+      <li>
+        <strong>Set Environment Variables</strong>
+        In Railway dashboard → Your project → "Variables" tab → Add all your .env variables (WHATSAPP_TOKEN, etc.).
+      </li>
+      <li>
+        <strong>Your app is live! 🎉</strong>
+        Railway gives you a free URL like <code>meenatchi-crm.up.railway.app</code>. Share this with your team!
+      </li>
+    </ol>
+  </div>
+</div>
+
+<!-- ====================== ADD/EDIT MODAL ====================== -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Add Customer</div>
+      <button class="modal-close" onclick="closeModal('add-modal')">✕</button>
+    </div>
+    <form id="customer-form" onsubmit="submitCustomer(event)">
+      <input type="hidden" id="edit-id" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Customer Name *</label>
+          <input type="text" id="f-name" required placeholder="e.g. Ramesh Kumar" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="f-phone" required placeholder="e.g. 9876543210" />
+        </div>
+        <div class="form-group">
+          <label>Product Purchased *</label>
+          <input type="text" id="f-product" required placeholder="e.g. Tea 250g" />
+        </div>
+        <div class="form-group">
+          <label>Purchase Date</label>
+          <input type="date" id="f-purchase-date" />
+        </div>
+        <div class="form-group">
+          <label>Next Reminder Date</label>
+          <input type="date" id="f-reminder-date" />
+        </div>
+        <div class="form-group full">
+          <label>Notes</label>
+          <textarea id="f-notes" placeholder="Any extra notes about this customer..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('add-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Save Customer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ====================== DELETE CONFIRM MODAL ====================== -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal" style="max-width:420px;text-align:center">
+    <div style="font-size:52px;margin-bottom:12px">🗑️</div>
+    <div class="modal-title" style="margin-bottom:8px">Delete Customer?</div>
+    <p id="delete-confirm-msg" style="color:var(--ink-soft);font-size:14px;margin-bottom:24px"></p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button class="btn btn-ghost" onclick="closeModal('delete-modal')">Cancel</button>
+      <button class="btn btn-red" id="confirm-delete-btn">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script>
+// ====================================================
+// CONFIG
+// ====================================================
+const API = '';  // empty = same origin; for dev: 'http://localhost:3001'
+
+// ====================================================
+// STATE
+// ====================================================
+let allCustomers = [];
+let currentPage = 1;
+const PAGE_SIZE = 15;
+let searchTimer = null;
+let selectedFile = null;
+
+// ====================================================
+// NAVIGATION
+// ====================================================
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.page;
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('page-' + target).classList.add('active');
+    if (target === 'dashboard') loadDashboard();
+    if (target === 'customers') loadCustomers();
+    if (target === 'reminders') loadRemindersPage();
+  });
+});
+
+// ====================================================
+// DASHBOARD
+// ====================================================
+async function loadDashboard() {
+  try {
+    const [statsRes, todayRes] = await Promise.all([
+      fetch(`${API}/api/customers/stats/summary`).then(r => r.json()),
+      fetch(`${API}/api/reminders/today`).then(r => r.json())
+    ]);
+
+    if (statsRes.success) {
+      document.getElementById('stat-total').textContent = statsRes.data.total;
+      document.getElementById('stat-today').textContent = statsRes.data.reminders_today;
+      document.getElementById('stat-week').textContent = statsRes.data.reminders_upcoming;
+      document.getElementById('stat-overdue').textContent = statsRes.data.reminders_overdue;
+      document.getElementById('reminder-badge').textContent = statsRes.data.reminders_today;
+    }
+
+    const todayList = document.getElementById('today-list');
+    if (!todayRes.success || todayRes.data.length === 0) {
+      todayList.innerHTML = `<div class="empty-table"><span class="emoji">✅</span>No reminders due today. Great!</div>`;
+      return;
+    }
+    todayList.innerHTML = todayRes.data.map(c => `
+      <div class="log-item">
+        <div class="log-avatar">👤</div>
+        <div class="log-content">
+          <div class="log-name">${esc(c.customer_name)}</div>
+          <div class="log-msg">📱 ${esc(c.phone_number)} &nbsp;·&nbsp; 🛍️ ${esc(c.product_purchased)}</div>
+          ${c.notes ? `<div class="log-meta">📝 ${esc(c.notes)}</div>` : ''}
+        </div>
+        <button class="btn btn-green btn-sm" onclick="sendReminder(${c.id}, this)">📱 Send</button>
+      </div>
+    `).join('');
+  } catch (e) {
+    console.error('Dashboard error:', e);
+  }
+}
+
+// ====================================================
+// CUSTOMERS
+// ====================================================
+async function loadCustomers() {
+  const search = document.getElementById('search-input')?.value || '';
+  const filterDate = document.getElementById('filter-date')?.value || '';
+  let url = `${API}/api/customers?`;
+  if (search) url += `search=${encodeURIComponent(search)}&`;
+  if (filterDate) url += `reminder_date=${filterDate}&`;
+
+  const tbody = document.getElementById('customer-tbody');
+  tbody.innerHTML = `<tr><td colspan="8"><div class="page-loader"><div class="spinner"></div></div></td></tr>`;
+
+  try {
+    const res = await fetch(url).then(r => r.json());
+    allCustomers = res.data || [];
+    currentPage = 1;
+    renderCustomerTable();
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--ruby);padding:40px">❌ Error loading customers</td></tr>`;
+  }
+}
+
+function renderCustomerTable() {
+  const tbody = document.getElementById('customer-tbody');
+  const paginated = allCustomers.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const today = new Date().toISOString().split('T')[0];
+
+  if (paginated.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-table"><span class="emoji">👥</span>No customers found</div></td></tr>`;
+    document.getElementById('pagination').innerHTML = '';
+    return;
+  }
+
+  tbody.innerHTML = paginated.map((c, i) => {
+    const statusBadge = getReminderBadge(c.next_reminder_date, today);
+    const rowNum = (currentPage - 1) * PAGE_SIZE + i + 1;
+    return `
+      <tr>
+        <td style="color:var(--ink-muted);font-size:12px">${rowNum}</td>
+        <td class="td-name">${esc(c.customer_name)}</td>
+        <td class="td-phone">${esc(c.phone_number)}</td>
+        <td class="td-product">${esc(c.product_purchased)}</td>
+        <td style="font-size:13px">${formatDate(c.purchase_date)}</td>
+        <td style="font-size:13px">${formatDate(c.next_reminder_date)}</td>
+        <td>${statusBadge}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-ghost btn-icon btn-sm" title="Edit" onclick="editCustomer(${c.id})">✏️</button>
+            <button class="btn btn-ghost btn-icon btn-sm" title="Send WhatsApp" onclick="sendReminder(${c.id}, this)">📱</button>
+            <button class="btn btn-ghost btn-icon btn-sm" title="Delete" onclick="confirmDelete(${c.id}, '${esc(c.customer_name)}')">🗑️</button>
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+
+  renderPagination();
+}
+
+function renderPagination() {
+  const total = allCustomers.length;
+  const pages = Math.ceil(total / PAGE_SIZE);
+  const pag = document.getElementById('pagination');
+  if (pages <= 1) { pag.innerHTML = `<span class="page-info">${total} customer${total !== 1 ? 's' : ''}</span>`; return; }
+
+  let html = `<span class="page-info">${total} customers</span>`;
+  if (currentPage > 1) html += `<button class="page-btn" onclick="goPage(${currentPage-1})">‹</button>`;
+  for (let i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+      html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+    } else if (i === currentPage - 2 || i === currentPage + 2) {
+      html += `<span style="color:var(--ink-muted)">…</span>`;
+    }
+  }
+  if (currentPage < pages) html += `<button class="page-btn" onclick="goPage(${currentPage+1})">›</button>`;
+  pag.innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; renderCustomerTable(); window.scrollTo(0, 200); }
+
+function getReminderBadge(dateStr, today) {
+  if (!dateStr) return `<span class="badge-status badge-none">No date</span>`;
+  if (dateStr < today) return `<span class="badge-status badge-overdue">Overdue</span>`;
+  if (dateStr === today) return `<span class="badge-status badge-today">Today</span>`;
+  return `<span class="badge-status badge-upcoming">Upcoming</span>`;
+}
+
+function debounceSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(loadCustomers, 350);
+}
+
+function clearFilters() {
+  document.getElementById('search-input').value = '';
+  document.getElementById('filter-date').value = '';
+  loadCustomers();
+}
+
+// ====================================================
+// ADD / EDIT CUSTOMER
+// ====================================================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+async function editCustomer(id) {
+  try {
+    const res = await fetch(`${API}/api/customers/${id}`).then(r => r.json());
+    if (!res.success) return toast('Failed to load customer', 'error');
+    const c = res.data;
+    document.getElementById('edit-id').value = c.id;
+    document.getElementById('f-name').value = c.customer_name;
+    document.getElementById('f-phone').value = c.phone_number;
+    document.getElementById('f-product').value = c.product_purchased;
+    document.getElementById('f-purchase-date').value = c.purchase_date || '';
+    document.getElementById('f-reminder-date').value = c.next_reminder_date || '';
+    document.getElementById('f-notes').value = c.notes || '';
+    document.getElementById('modal-title').textContent = 'Edit Customer';
+    document.getElementById('submit-btn').textContent = 'Update Customer';
+    openModal('add-modal');
+  } catch(e) { toast('Error loading customer', 'error'); }
+}
+
+async function submitCustomer(e) {
+  e.preventDefault();
+  const id = document.getElementById('edit-id').value;
+  const payload = {
+    customer_name: document.getElementById('f-name').value.trim(),
+    phone_number: document.getElementById('f-phone').value.trim(),
+    product_purchased: document.getElementById('f-product').value.trim(),
+    purchase_date: document.getElementById('f-purchase-date').value || null,
+    next_reminder_date: document.getElementById('f-reminder-date').value || null,
+    notes: document.getElementById('f-notes').value.trim()
+  };
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Saving...';
+
+  try {
+    const url = id ? `${API}/api/customers/${id}` : `${API}/api/customers`;
+    const method = id ? 'PUT' : 'POST';
+    const res = await fetch(url, {
+      method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    }).then(r => r.json());
+
+    if (res.success) {
+      toast(res.message, 'success');
+      closeModal('add-modal');
+      resetForm();
+      loadCustomers();
+      loadDashboard();
+    } else {
+      toast(res.error || 'Failed to save', 'error');
+    }
+  } catch(e) { toast('Network error', 'error'); }
+  finally {
+    btn.disabled = false;
+    btn.textContent = id ? 'Update Customer' : 'Save Customer';
+  }
+}
+
+function resetForm() {
+  document.getElementById('customer-form').reset();
+  document.getElementById('edit-id').value = '';
+  document.getElementById('modal-title').textContent = 'Add Customer';
+  document.getElementById('submit-btn').textContent = 'Save Customer';
+}
+
+// Close modal on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) { overlay.classList.remove('open'); resetForm(); }
+  });
+});
+
+// ====================================================
+// DELETE
+// ====================================================
+function confirmDelete(id, name) {
+  document.getElementById('delete-confirm-msg').textContent = `Are you sure you want to delete "${name}"? This cannot be undone.`;
+  document.getElementById('confirm-delete-btn').onclick = () => deleteCustomer(id);
+  openModal('delete-modal');
+}
+
+async function deleteCustomer(id) {
+  try {
+    const res = await fetch(`${API}/api/customers/${id}`, { method: 'DELETE' }).then(r => r.json());
+    if (res.success) {
+      toast('Customer deleted', 'info');
+      closeModal('delete-modal');
+      loadCustomers();
+      loadDashboard();
+    } else { toast(res.error, 'error'); }
+  } catch(e) { toast('Network error', 'error'); }
+}
+
+// ====================================================
+// REMINDERS
+// ====================================================
+async function loadRemindersPage() {
+  const [todayRes, logsRes] = await Promise.all([
+    fetch(`${API}/api/reminders/today`).then(r => r.json()),
+    fetch(`${API}/api/reminders/logs`).then(r => r.json())
+  ]);
+
+  const dueList = document.getElementById('due-today-list');
+  if (!todayRes.data?.length) {
+    dueList.innerHTML = `<div class="empty-table"><span class="emoji">✅</span>No reminders due today!</div>`;
+  } else {
+    dueList.innerHTML = todayRes.data.map(c => `
+      <div class="log-item">
+        <div class="log-avatar">👤</div>
+        <div class="log-content">
+          <div class="log-name">${esc(c.customer_name)}</div>
+          <div class="log-msg">📱 ${esc(c.phone_number)} &nbsp;·&nbsp; 🛍️ ${esc(c.product_purchased)}</div>
+        </div>
+        <button class="btn btn-green btn-sm" onclick="sendReminder(${c.id}, this)">📱 Send</button>
+      </div>`).join('');
+  }
+
+  const logsList = document.getElementById('reminder-logs');
+  if (!logsRes.data?.length) {
+    logsList.innerHTML = `<div class="empty-table"><span class="emoji">📭</span>No messages sent yet</div>`;
+  } else {
+    logsList.innerHTML = logsRes.data.map(l => `
+      <div class="log-item">
+        <div class="log-avatar">${l.status === 'sent' ? '✅' : '❌'}</div>
+        <div class="log-content">
+          <div class="log-name">${esc(l.customer_name || 'Unknown')}</div>
+          <div class="log-msg">${esc(l.message_sent || '')}</div>
+          <div class="log-meta">📅 ${new Date(l.sent_at).toLocaleString('en-IN')} · ${l.status}</div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+async function sendReminder(customerId, btn) {
+  const orig = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  try {
+    const res = await fetch(`${API}/api/reminders/send/${customerId}`, { method: 'POST' }).then(r => r.json());
+    if (res.success) toast(`✅ Reminder sent!`, 'success');
+    else toast(`⚠️ ${res.message || res.error}`, 'warning');
+  } catch(e) { toast('Network error', 'error'); }
+  finally { btn.disabled = false; btn.innerHTML = orig; }
+}
+
+async function runAllReminders() {
+  const btn = document.getElementById('run-reminders-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending...';
+  try {
+    const res = await fetch(`${API}/api/reminders/run-all`, { method: 'POST' }).then(r => r.json());
+    toast(`✅ Done! Sent: ${res.sent}, Failed: ${res.failed}`, 'success');
+    loadRemindersPage();
+  } catch(e) { toast('Error running reminders', 'error'); }
+  finally { btn.disabled = false; btn.innerHTML = '▶ Send Today\'s Reminders'; }
+}
+
+// ====================================================
+// IMPORT
+// ====================================================
+const dropZone = document.getElementById('drop-zone');
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) processFile(file);
+});
+
+function handleFileSelect(input) { if (input.files[0]) processFile(input.files[0]); }
+
+async function processFile(file) {
+  selectedFile = file;
+  dropZone.querySelector('.title').textContent = `📄 ${file.name}`;
+  dropZone.querySelector('.sub').textContent = `${(file.size / 1024).toFixed(1)} KB · Click to change`;
+
+  const formData = new FormData();
+  formData.append('file', file);
+  try {
+    const res = await fetch(`${API}/api/import/sheets`, { method: 'POST', body: formData }).then(r => r.json());
+    if (res.success && res.sheets.length > 1) {
+      const sel = document.getElementById('sheet-select');
+      sel.innerHTML = res.sheets.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    }
+    document.getElementById('import-sheet-selector').style.display = 'block';
+  } catch(e) {
+    document.getElementById('import-sheet-selector').style.display = 'block';
+  }
+}
+
+async function doImport() {
+  if (!selectedFile) return toast('Please select a file first', 'warning');
+  const sheet = document.getElementById('sheet-select').value;
+  const btn = document.getElementById('import-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Importing...';
+
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+  if (sheet) formData.append('sheet', sheet);
+
+  try {
+    const res = await fetch(`${API}/api/import`, { method: 'POST', body: formData }).then(r => r.json());
+    const resultDiv = document.getElementById('import-result');
+    if (res.success) {
+      resultDiv.innerHTML = `
+        <div style="background:#E8F5E9;border:1.5px solid var(--leaf-lt);border-radius:var(--radius-md);padding:18px">
+          <div style="font-size:18px;font-weight:800;color:var(--leaf)">✅ Import Successful!</div>
+          <div style="margin-top:8px;color:var(--ink-soft);font-size:14px">
+            <strong>${res.inserted}</strong> customers added &nbsp;·&nbsp; <strong>${res.skipped}</strong> skipped &nbsp;·&nbsp; <strong>${res.total_rows}</strong> total rows
+          </div>
+          <button class="btn btn-green" style="margin-top:12px" onclick="document.querySelector('[data-page=customers]').click()">View Customers →</button>
+        </div>`;
+      toast(`Imported ${res.inserted} customers!`, 'success');
+    } else {
+      resultDiv.innerHTML = `
+        <div style="background:#FFEBEE;border:1.5px solid var(--ruby-lt);border-radius:var(--radius-md);padding:18px;color:var(--ruby)">
+          <strong>❌ Import Failed</strong><br/><span style="font-size:13px">${esc(res.error)}</span>
+          ${res.hint ? `<br/><em style="font-size:12px;color:var(--ink-muted)">${esc(res.hint)}</em>` : ''}
+        </div>`;
+    }
+  } catch(e) { toast('Network error during import', 'error'); }
+  finally { btn.disabled = false; btn.innerHTML = '📥 Import Customers'; }
+}
+
+// ====================================================
+// HELPERS
+// ====================================================
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function formatDate(str) {
+  if (!str) return '<span style="color:var(--ink-muted);font-size:12px">—</span>';
+  try {
+    const d = new Date(str + 'T00:00:00');
+    return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  } catch(e) { return str; }
+}
+
+function toast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.4s'; setTimeout(() => el.remove(), 400); }, 3500);
+}
+
+// ====================================================
+// INIT
+// ====================================================
+loadDashboard();
+</script>
+</body>
+</html>
